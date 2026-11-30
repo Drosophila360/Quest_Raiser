@@ -5,10 +5,9 @@ import {Script, console} from "forge-std/Script.sol";
 import {DevOpsTools} from "foundry-devops/src/DevOpsTools.sol";
 import {FundMe} from "../src/FundMe.sol";
 
-uint256 constant SEND_VALUE = 1e18; // 1 ETH    
+uint256 constant SEND_VALUE = 1e18; // 1 ETH
 
 contract FundFundMe is Script {
-    
     function FundFundMeIntegration(address mostRecentDeployed) public {
         vm.startBroadcast();
         FundMe(payable(mostRecentDeployed)).fund{value: SEND_VALUE}();
@@ -20,10 +19,9 @@ contract FundFundMe is Script {
         address mostRecentDeployed = DevOpsTools.get_most_recent_deployment("FundMe", block.chainid);
         FundFundMeIntegration(mostRecentDeployed);
     }
-    
 }
-contract WithdrawFundMe is Script {
 
+contract WithdrawFundMe is Script {
     function WithdrawFundMeIntegration(address mostRecentDeployed) public {
         vm.startBroadcast();
         FundMe(payable(mostRecentDeployed)).withdraw();
@@ -35,5 +33,4 @@ contract WithdrawFundMe is Script {
         address mostRecentDeployed = DevOpsTools.get_most_recent_deployment("FundMe", block.chainid);
         WithdrawFundMeIntegration(mostRecentDeployed);
     }
-
 }

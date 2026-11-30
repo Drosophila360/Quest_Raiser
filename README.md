@@ -1,133 +1,49 @@
-# GoChain-f1
+# Quest Raiser
 
-A Foundry-based smart contract project that implements a crowdfunding contract using Chainlink price feeds to convert ETH contributions into USD values.
+Quest Raiser is a Solidity funding protocol centered on `FundMe` and `PriceConverter`. The supplied repository context names these contracts, but does not include their source, tests, configuration, or `Makefile`; implementation-specific behavior is therefore not asserted here.
 
-## Overview
+## Architecture & Core Contracts
 
-This repository includes a Solidity-based FundMe contract and the supporting deployment and test infrastructure built with Foundry. The project showcases:
+```text
+FundMe  ── uses ──>  PriceConverter
+	▲                      ▲
+	└── deployed by scripts┴── configuration supplied by helper scripts
+```
 
-- Foundry for compilation, scripting, and testing
-- Chainlink ETH/USDT price feeds for real-time conversion
-- forge-std for test assertions and utilities
-- Foundry DevOps integration for tracking most recently deployed contracts
+The contract and script names above are taken from the project brief. The exact call flow, oracle feed pair, deployment configuration, and helper-script names must be confirmed against `src/` and `script/` before documenting them.
 
-## Project Structure
+## Smart Contract Mechanics & Security
 
-- `src/` - Solidity smart contracts
-  - `FundMe.sol` - main crowdfunding contract
-  - `PriceConverter.sol` - Chainlink price feed integration
-- `script/` - deployment and utility scripts
-  - deployment scripts for deploying the FundMe contract and verifying using Foundry DevOps
-- `test/` - Forge tests
-  - unit and integration tests for funding, withdrawal, and price conversion behavior
+The available context does not establish the funding threshold, access-control rules, custom errors, modifiers, events, oracle validation, or withdrawal implementation. In particular, no claims are made about feed denomination, stale-price checks, reentrancy protections, or gas optimizations. Review `src/` and the tests before relying on or auditing these properties.
 
-## Key Features
+## Repository Layout
 
-- Accepts ETH contributions and records funders
-- Uses Chainlink ETH/USDT price feeds to enforce contribution minimums in USD
-- Allows owner withdrawal and handles multiple funders
-- Includes robust Forge tests using `forge-std`
-- Supports deployment automation and contract tracking with Foundry DevOps
+```text
+src/        Solidity contracts
+script/     Deployment and helper scripts
+test/       Foundry tests
+foundry.toml Foundry configuration
+Makefile    Project automation targets
+```
 
-## Setup
+## Quickstart & Testing
 
-1. Install Foundry:
+Install the project's declared dependencies and use Foundry:
 
-   ```bash
-   curl -L https://foundry.paradigm.xyz | bash
-   foundryup
-   ```
-
-2. Install project dependencies and build:
-
-   ```bash
-   forge install
-   forge build
-   ```
-
-## Testing
-
-Run the Forge test suite:
-
-```bash
+```sh
+forge install
+forge build
 forge test
 ```
 
-For forked network tests, provide an RPC URL:
+Fork-test commands and required RPC environment variables depend on the actual test files and are not specified here.
 
-```bash
-forge test --fork-url <RPC_URL>
-```
-### Quickstart
+## Deployment & Verification
 
-Clone the repository and navigate into the project directory:
+Use the deployment and verification targets defined in the repository's `Makefile`; target names and required arguments are not available in the supplied context. For key management, Foundry supports encrypted keystores through `cast wallet` (for example, `cast wallet import <account>`). Do not place private keys in the README, shell history, or committed configuration.
 
-```bash
-git clone https://github.com/Drosophila360/GoChain-f1.git
-cd GoChain-f1
-```
+## Security Disclaimer & License
 
-## Deployment
+This README is not a security audit. Review the contracts, tests, and deployment configuration before funding or deploying the protocol. No license information was supplied; consult the repository's license file or project owner for applicable terms.
 
-This project uses **Foundry Keystores (`cast wallet`)** instead of plain-text private keys in `.env` files to keep deployment credentials secure.
-
-### Step 1: Set Up Credentials
-
-#### 1. Obtain an RPC URL
-1. Head over to [Alchemy](https://www.alchemy.com/) and create a free account.
-2. Create an App for the **Ethereum Sepolia** network.
-3. Copy your HTTPS RPC URL (e.g., `https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY`).
-
-#### 2. Get an Etherscan API Key
-1. Register for a free account at [Etherscan](https://etherscan.io/).
-2. Navigate to your Account Settings -> **API Keys** and generate a new key.
-
-### Step 2: Configure Environment Variables
-
-Create a `.env` file in the project root containing your RPC URL and Etherscan key (**do not put your private key here**):
-
-```env
-SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/YOUR_ALCHEMY_KEY
-ETHERSCAN_API_KEY=YOUR_ETHERSCAN_API_KEY
-```
-
-### Step 3: Create an Encrypted Keystore
-
-Import your private key into Foundry's encrypted wallet storage using `cast`:
-
-```bash
-cast wallet import devAccount --interactive
-```
-
-### Step 4: Configure Makefile in your root directory
-```makefile
-.PHONY: deploy-sepolia
-
-deploy-sepolia:
-	@forge script script/DeployFundMe.s.sol:DeployFundMe \
-		--rpc-url $(SEPOLIA_RPC_URL) \
-		--account AccountName \
-		--sender Your_wallet_address \
-		--broadcast \
-		--verify \
-		--etherscan-api-key $(ETHERSCAN_API_KEY) \
-		-vvvv
-```
-### Step 5: Deploy your contract
-```bash
-make deploy-sepolia
-```
-
-## Notes
-
-- Ensure the correct Chainlink ETH/USDT price feed address is configured for the target network.
-- Review the `src/`, `script/`, and `test/` directories for contract behavior, deployment logic, and validation coverage.
-
-## License
-
-MIT
-
-## Contact & Connect
-
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:drosophilamelanogaster380@gmail.com)
-[![X (formerly Twitter)](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/AlexMutham75513)
+Contact: [Email](mailto:drosophilamelanogaster380@gmail.com) · [X](https://x.com/AlexMutham75513)

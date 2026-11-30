@@ -4,17 +4,20 @@ import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/shared/interf
 
 library PriceConverter {
     function getPrice(AggregatorV3Interface priceFeed) internal view returns (uint256) {
-        (uint80 roundId, int256 price,, uint256 updatedAt, uint80 answeredInRound) = priceFeed.latestRoundData();
+        (uint80 roundId, int256 price, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound) =
+            priceFeed.latestRoundData();
 
         // 1. Prevent negative/zero price conversion (fixes unsafe-typecast)
         require(price > 0, "PriceConverter: Invalid price");
 
         // 2. Prevent stale or incomplete price feed updates
+        require(startedAt <= updatedAt, "PriceConverter: Invalid round timestamps");
         require(updatedAt != 0, "PriceConverter: Round incomplete");
         require(answeredInRound >= roundId, "PriceConverter: Stale price");
 
         // 3. Safe to cast now because price is guaranteed > 0
         // Standard ETH/USD feed has 8 decimals; multiplying by 1e10 scales it to 18 decimals (wei standard)
+        // forge-lint: disable-next-line(unsafe-typecast)
         return uint256(price) * 1e10;
     }
 
